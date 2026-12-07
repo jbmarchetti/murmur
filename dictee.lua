@@ -71,7 +71,7 @@ local MIN_SECONDS, MAX_SECONDS, KEEP_AUDIO_DAYS, PORT = SET.MIN_SECONDS, SET.MAX
 -- Version minimale de l'installation (config.lua) dont ce code a besoin.
 -- À augmenter quand une mise à jour demande de relancer install.sh.
 local REQUIRED_INSTALL = 2
-local INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/windfall-apps/dictee/main/install.sh | bash"
+local INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/jbmarchetti/dictee/main/install.sh | bash"
 
 local cfgOk, cfg = pcall(dofile, DIR .. "/config.lua")
 if not cfgOk or type(cfg) ~= "table" then

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # Dictée locale pour Mac (whisper.cpp + Hammerspoon) — installation ou réparation.
 #
-#   curl -fsSL https://raw.githubusercontent.com/windfall-apps/dictee/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/jbmarchetti/dictee/main/install.sh | bash
 #
 # Relançable sans risque : ne réinstalle que ce qui manque, ne touche jamais
 # à tes réglages (settings.local.lua), ton vocabulaire (vocab.local.txt) ni
 # ton historique.
 #
 # Variables facultatives : DICTEE_DIR (dossier, défaut ~/Dictee),
-# DICTEE_REPO (dépôt git, défaut windfall-apps/dictee).
+# DICTEE_REPO (dépôt git, défaut jbmarchetti/dictee).
 
 INSTALL_VERSION=2
 
 main() {
   set -euo pipefail
-  local REPO_URL="${DICTEE_REPO:-https://github.com/windfall-apps/dictee.git}"
+  local REPO_URL="${DICTEE_REPO:-https://github.com/jbmarchetti/dictee.git}"
   local MODEL_URL_BASE="https://huggingface.co/ggerganov/whisper.cpp/resolve/main"
 
   say()  { printf '\n\033[1m→ %s\033[0m\n' "$*"; }

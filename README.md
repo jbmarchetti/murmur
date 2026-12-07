@@ -7,7 +7,7 @@ Dictée vocale pour Mac, qui tourne entièrement sur l'ordinateur : rien n'est e
 Ouvre l'app **Terminal**, colle cette ligne et appuie sur Entrée :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/windfall-apps/dictee/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/jbmarchetti/dictee/main/install.sh | bash
 ```
 
 Compte environ 5 minutes, surtout pour télécharger le modèle de transcription (550 Mo). Si Homebrew n'est pas encore installé, ton mot de passe Mac sera demandé une fois.
