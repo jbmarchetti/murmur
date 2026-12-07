@@ -1,0 +1,2 @@
+# Vocabulaire commun à tous. Le tien va dans vocab.local.txt (menu 🎙 > Modifier mon vocabulaire).
+Dictée en français, avec une ponctuation soignée.

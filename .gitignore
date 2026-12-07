@@ -1,0 +1,9 @@
+# Propre à chaque Mac : jamais dans le dépôt
+config.lua
+settings.local.lua
+vocab.local.txt
+models/
+tmp/
+historique/
+*.bak
+.DS_Store
