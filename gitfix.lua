@@ -1,5 +1,5 @@
--- Corrections Git : « Merde, je surdéveloppe » → « Merge sur develop », etc.
--- Ne s'applique que dans un contexte Git (verbe Git à proximité, ou « sur/dans … develop/main »).
+-- Fixes for French mis-hearings of dev jargon: "Merde, je surdéveloppe" → "Merge sur develop", etc.
+-- Only applied in a Git context (a Git verb nearby, or "sur/dans … develop/main").
 local ACCENTS = { ["é"] = "e", ["è"] = "e", ["ê"] = "e", ["ë"] = "e", ["É"] = "e", ["È"] = "e",
   ["à"] = "a", ["â"] = "a", ["î"] = "i", ["ï"] = "i", ["ô"] = "o", ["û"] = "u", ["ù"] = "u", ["ç"] = "c" }
 local function norm(w)
@@ -39,7 +39,7 @@ local function gitfix(text)
     local lead = r:match("^[%p]*") or ""
     local rep
     if MERGE_LIKE[w] and w ~= "merge" then
-      -- merge-like suivi de « sur/dans develop|main » ou de « (je) surdéveloppe »
+      -- merge-like word followed by "sur/dans develop|main" or "(je) surdéveloppe"
       local nx1, nx2, nx3 = n[i + 1] or "", n[i + 2] or "", n[i + 3] or ""
       local sd = surDev(nx1) or surDev(nx2) or surDev(nx3)
       if (PLACE[nx1] and target(nx2)) or sd
@@ -64,7 +64,7 @@ local function gitfix(text)
   return table.concat(out, " ")
 end
 
--- Claude : Whisper écrit « cloud » (« prompt cloud code », « Cloud Desktop », « cloud.md », « le code MD »).
+-- Claude: Whisper writes "cloud" ("prompt cloud code", "Cloud Desktop", "cloud.md", "le code MD").
 local PRODUCT = { code = "Code", desktop = "Desktop", ai = "AI", chrome = "Chrome", design = "Design",
   docs = "Docs", sonnet = "Sonnet", opus = "Opus", haiku = "Haiku", fable = "Fable", mythos = "Mythos",
   app = "app", max = "Max", pro = "Pro" }

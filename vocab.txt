@@ -1,2 +1,2 @@
-# Vocabulaire commun à tous. Le tien va dans vocab.local.txt (menu 🎙 > Modifier mon vocabulaire).
-Dictée en français, avec une ponctuation soignée.
+# Shared vocabulary, read by Whisper before each dictation (lines starting with # are ignored).
+# Put your own words in vocab.local.txt instead (🎙 menu > Edit my vocabulary…): it is never overwritten.

@@ -1,4 +1,4 @@
-# Propre à chaque Mac : jamais dans le dépôt
+# Per-Mac files: never in the repo
 config.lua
 settings.local.lua
 vocab.local.txt

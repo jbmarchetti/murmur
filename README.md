@@ -2,53 +2,63 @@
 
 *Local hold-to-dictate for macOS, powered by whisper.cpp.*
 
-Dictée vocale pour Mac, qui tourne entièrement sur l'ordinateur : rien n'est envoyé sur Internet. Elle écrit dans n'importe quel champ de texte (Claude, Messages, Mail, Notes, le Terminal…).
+Press ⌘D, talk, release ⌘: your words are pasted into whatever text field you're in (Claude, Messages, Mail, Notes, Terminal…) and sent. Everything runs on your Mac and no audio ever leaves it. No account and no API key needed.
 
-## Installer
+- **Live preview**: a small bubble above the text field shows what you're saying as you speak.
+- **Nothing gets lost**: every dictation (text and audio) is kept in a local history. If a transcription fails or stalls, it finishes in the background and lands on your clipboard.
+- **Any language**: English by default, plus French, Spanish, German, Italian, Portuguese, Dutch or auto-detect, one click away.
+- **Auto-updates**: new versions install themselves between two dictations.
 
-Ouvre l'app **Terminal**, colle cette ligne et appuie sur Entrée :
+Requires macOS on Apple silicon (M1 or later) for the best experience. Intel Macs get a lighter model without the live preview.
+
+## Install
+
+Open **Terminal**, paste this line and press Return:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jbmarchetti/murmur/main/install.sh | bash
 ```
 
-Compte environ 5 minutes, surtout pour télécharger le modèle de transcription (550 Mo). Si Homebrew n'est pas encore installé, ton mot de passe Mac sera demandé une fois.
+Plan on about 5 minutes, mostly for the transcription model download (550 MB). If Homebrew isn't installed yet, your Mac password will be asked once. The installer sets up [Homebrew](https://brew.sh), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), [SoX](https://sox.sourceforge.net) and [Hammerspoon](https://www.hammerspoon.org), downloads the model and picks your Mac's language as the transcription language.
 
-Ensuite, une seule fois :
+Then, once:
 
-1. **Réglages Système → Confidentialité et sécurité → Accessibilité** : active **Hammerspoon**. La fenêtre s'ouvre toute seule à la fin de l'installation.
-2. À la première dictée, **autorise le micro** pour Hammerspoon.
-3. Si macOS le propose, **autorise les notifications** de Hammerspoon. Elles servent à te prévenir quand une dictée est récupérée ou mise à jour.
+1. **System Settings → Privacy & Security → Accessibility**: turn on **Hammerspoon**. The window opens by itself at the end of the install.
+2. On your first dictation, **allow microphone access** for Hammerspoon.
+3. If macOS asks, **allow notifications** for Hammerspoon. They tell you when a dictation was recovered or Murmur was updated.
 
-## Utiliser
+Re-running the install command is safe: it repairs what's missing and never touches your settings, vocabulary or history.
 
-1. Clique dans le champ où tu veux écrire.
-2. Appuie sur **⌘D** et **garde ⌘ enfoncé** pendant que tu parles. Tu peux lâcher D.
-3. **Relâche ⌘** : le texte est collé puis envoyé.
+## Use
 
-Pendant que tu parles, une bulle au-dessus du champ affiche le texte en direct. **Échap** annule.
+1. Click into the field you want to type in.
+2. Press **⌘D** and **keep ⌘ held** while you speak. You can let go of D.
+3. **Release ⌘**: the text is pasted and sent.
 
-## Retrouver une dictée
+**Esc** cancels.
 
-L'icône **🎙** en haut de l'écran liste tes 15 dernières dictées : un clic copie le texte. Tout est aussi gardé dans le dossier `historique` : le texte pour toujours, l'audio 7 jours.
+## The 🎙 menu
 
-Si une transcription échoue ou traîne, elle continue en arrière-plan. Une notification t'avertit quand le texte est prêt dans le presse-papier : il suffit de faire ⌘V.
+- **Recent dictations**: click one to copy it.
+- **Language**: switch the transcription language. Murmur reloads by itself.
+- **Edit my vocabulary…**: add names and jargon the transcription gets wrong (`vocab.local.txt`).
+- **Edit my settings…**: e.g. paste without sending (`AUTO_SEND = false`) or force a microphone (`PREFERRED_MIC = "Jabra"`). All settings are listed at the top of [`dictee.lua`](dictee.lua). After editing, choose **Reload Config** in the Hammerspoon menu.
+- **Open history folder**: text is kept forever (`historique/journal.txt`), audio for 7 days.
+- **Update now**.
 
-## Personnaliser
+Your settings, vocabulary and history live next to the code (by default in `~/Murmur`), are ignored by git and are never overwritten by updates.
 
-Dans le menu 🎙 :
+## Troubleshooting
 
-- **Modifier mon vocabulaire…** : ajoute les noms propres et les mots que la dictée écorche. C'est pris en compte à la dictée suivante.
-- **Modifier mes réglages…** : par exemple coller sans envoyer (`AUTO_SEND = false`) ou choisir un micro précis (`PREFERRED_MIC = "Jabra"`). La liste complète des réglages est en haut de `dictee.lua`. Après une modification, va dans le menu Hammerspoon et choisis **Reload Config**.
+- **Nothing happens on ⌘D**: check that Hammerspoon is enabled under Accessibility. If it is but still does nothing, remove it from the list with "−", relaunch Hammerspoon and enable it again. This happens after Hammerspoon updates.
+- **"Nothing heard"**: check the input device in System Settings → Sound → Input, and Hammerspoon's microphone permission.
+- **Bluetooth headsets** switch to a low-quality "call" mode when the mic is opened. Prefer USB or the built-in mic.
+- **Anything else**: run the install command again. Logs are in the Hammerspoon console, on lines starting with `[murmur]`.
 
-Ces deux fichiers t'appartiennent : les mises à jour n'y touchent jamais.
+## How it works
 
-## Mises à jour
+Hammerspoon catches ⌘D and draws the bubble. SoX records the microphone continuously into a short local buffer: some microphones take over a second to start, which used to cut off the first words. While you speak, a local `whisper-server` (model kept in memory) transcribes the audio so far for the live preview. On release, a final pass transcribes the whole recording, and the text is pasted at once once ⌘ is up, so no letter can trigger a ⌘ shortcut.
 
-Elles s'installent toutes seules, entre deux dictées, et une notification te prévient. Pour forcer la vérification : menu 🎙 → **Mettre à jour maintenant**.
+## License
 
-## En cas de souci
-
-- **Rien ne se passe avec ⌘D** : vérifie que Hammerspoon est coché dans Accessibilité. Si c'est le cas mais que ça ne marche toujours pas, retire-le de la liste avec « − », relance Hammerspoon et coche-le de nouveau.
-- **« Rien entendu »** : vérifie le micro choisi dans Réglages Système → Son → Entrée, et l'autorisation micro de Hammerspoon.
-- **Autre problème** : relance la commande d'installation. Elle répare sans rien effacer.
+MIT
