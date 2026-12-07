@@ -50,7 +50,7 @@ local DEFAULTS = {
 ----------------------------------------------------------------------
 local HOME = os.getenv("HOME")
 -- Dossier de ce fichier, où qu'il soit installé.
-local DIR  = (debug.getinfo(1, "S").source:match("^@(.*)/[^/]+$")) or (HOME .. "/Dictee")
+local DIR  = (debug.getinfo(1, "S").source:match("^@(.*)/[^/]+$")) or (HOME .. "/Murmur")
 
 local SET = {}
 for k, v in pairs(DEFAULTS) do SET[k] = v end
@@ -71,7 +71,7 @@ local MIN_SECONDS, MAX_SECONDS, KEEP_AUDIO_DAYS, PORT = SET.MIN_SECONDS, SET.MAX
 -- Version minimale de l'installation (config.lua) dont ce code a besoin.
 -- À augmenter quand une mise à jour demande de relancer install.sh.
 local REQUIRED_INSTALL = 2
-local INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/jbmarchetti/dictee/main/install.sh | bash"
+local INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/jbmarchetti/murmur/main/install.sh | bash"
 
 local cfgOk, cfg = pcall(dofile, DIR .. "/config.lua")
 if not cfgOk or type(cfg) ~= "table" then

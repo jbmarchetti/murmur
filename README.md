@@ -1,4 +1,6 @@
-# Dictée
+# Murmur
+
+*Local hold-to-dictate for macOS, powered by whisper.cpp.*
 
 Dictée vocale pour Mac, qui tourne entièrement sur l'ordinateur : rien n'est envoyé sur Internet. Elle écrit dans n'importe quel champ de texte (Claude, Messages, Mail, Notes, le Terminal…).
 
@@ -7,7 +9,7 @@ Dictée vocale pour Mac, qui tourne entièrement sur l'ordinateur : rien n'est e
 Ouvre l'app **Terminal**, colle cette ligne et appuie sur Entrée :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jbmarchetti/dictee/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/jbmarchetti/murmur/main/install.sh | bash
 ```
 
 Compte environ 5 minutes, surtout pour télécharger le modèle de transcription (550 Mo). Si Homebrew n'est pas encore installé, ton mot de passe Mac sera demandé une fois.
